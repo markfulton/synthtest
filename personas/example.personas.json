@@ -1,0 +1,80 @@
+{
+  "schema": "synthtest/personas@1",
+  "project": "example",
+  "product": {
+    "name": "Example App",
+    "url": "https://example.com",
+    "one_liner": "Replace this with one sentence about what your product does."
+  },
+  "synthetic": true,
+  "personas": [
+    {
+      "id": "sam-busy-owner",
+      "name": "Sam Ortiz",
+      "color": "#f97316",
+      "segment": "small-business-owner",
+      "firmographics": { "role": "Owner", "company_type": "Local services business", "team_size": 6 },
+      "ai_maturity": { "level": "curious beginner", "tools_today": ["ChatGPT"], "has_tried_agents": "No" },
+      "reason_for_buying": "Wants one recurring chore taken off the weekly list.",
+      "job_to_be_done": "When the week starts, I want the chore already done, so I can spend Monday on customers.",
+      "outcomes": {
+        "primary": {
+          "label": "Finish the main thing the product promises, once",
+          "first_prompt": "Write the request this person would type, in their own words.",
+          "success_looks_like": "A result they would use without editing for more than ten minutes."
+        },
+        "secondary": {
+          "label": "Find out what it costs to keep using it",
+          "first_prompt": null,
+          "success_looks_like": "Understands the price and what it covers within two clicks."
+        }
+      },
+      "objections": ["What does it cost per month?", "Will it take long to set up?"],
+      "behavior": {
+        "device": "Laptop",
+        "viewport": { "width": 1280, "height": 800 },
+        "reading_style": "skims headings, taps the biggest button",
+        "patience": 0.4,
+        "tolerance_for_jargon": 0.2,
+        "exploration_before_commit": 0.3,
+        "typing": "slow, short sentences",
+        "abandon_triggers": ["Jargon on the first screen", "A price that is hard to find"]
+      },
+      "acquisition": { "channel": "search", "entry_page": "https://example.com/" }
+    },
+    {
+      "id": "riya-evaluator",
+      "name": "Riya Shah",
+      "color": "#22d3ee",
+      "segment": "team-evaluator",
+      "firmographics": { "role": "Operations lead", "company_type": "Consultancy", "team_size": 20 },
+      "ai_maturity": { "level": "confident", "tools_today": ["Copilot", "Claude"], "has_tried_agents": "Seen demos" },
+      "reason_for_buying": "Evaluating tools for the team and has to defend the choice.",
+      "job_to_be_done": "When I recommend a tool, I want to know exactly where our data goes, so I am not surprised later.",
+      "outcomes": {
+        "primary": {
+          "label": "Verify privacy, security and pricing before trying anything",
+          "first_prompt": null,
+          "success_looks_like": "Finds data handling, seats and price in under three clicks each."
+        },
+        "secondary": {
+          "label": "Try the core workflow with harmless sample data",
+          "first_prompt": "Write the request this person would type, in their own words.",
+          "success_looks_like": "A result she can show a colleague."
+        }
+      },
+      "objections": ["Is our data used for training?", "Is this per seat?"],
+      "behavior": {
+        "device": "Phone on the train, laptop later",
+        "viewport": { "width": 390, "height": 844 },
+        "reading_style": "reads footers and small print first",
+        "patience": 0.8,
+        "tolerance_for_jargon": 0.6,
+        "exploration_before_commit": 0.9,
+        "typing": "moderate",
+        "abandon_triggers": ["No clear data statement", "A feature she cannot preview"]
+      },
+      "acquisition": { "channel": "peer-recommendation", "entry_page": "https://example.com/pricing" }
+    }
+  ]
+}

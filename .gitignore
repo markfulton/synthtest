@@ -1,0 +1,4 @@
+.synthtest/
+.persona-heatmap/
+node_modules/
+*.log

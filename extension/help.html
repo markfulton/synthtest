@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How SynthTest works</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d0f16; --card: #171a23; --ink: #e8eaf0; --muted: #a0a7b6; --line: #2a2f3b; --accent: #ff6a3d; --warn: #f5a524; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; display: flex; flex-direction: column; gap: 36px; }
+    header { display: flex; flex-direction: column; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .logo { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#ff6a3d, #fbbf24, #34d399, #38bdf8, #c084fc, #ff6a3d); }
+    h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 0; text-wrap: balance; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    p { margin: 0 0 10px; }
+    .lede { color: var(--muted); font-size: 18px; max-width: 60ch; }
+    ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+    ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    ol.steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #0b0d12; font-weight: 800; }
+    ol.steps b { display: block; margin-bottom: 2px; }
+    ol.steps span { color: var(--muted); }
+    pre { margin: 8px 0 0; padding: 12px 14px; border-radius: 10px; background: #07080c; border: 1px solid var(--line); font: 14px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+    .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .layer { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .layer i { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-top: 6px; }
+    .layer b { display: block; }
+    .layer span { color: var(--muted); font-size: 14px; }
+    .turn { padding: 16px 18px; border-radius: 14px; border: 2px solid var(--warn); background: rgba(245, 165, 36, .1); }
+    dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    dt { font-weight: 700; }
+    dd { margin: 2px 0 0; color: var(--muted); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li + li { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="logo"></span>SynthTest</div>
+      <h1>Your agent tests your site as your customers. You see where they got stuck.</h1>
+      <p class="lede">An AI agent plays a set of customer personas in a real browser. This extension shows the result on top of your live page: where each persona clicked, what confused them and where they would leave.</p>
+    </header>
+
+    <section>
+      <h2>The three steps</h2>
+      <ol class="steps">
+        <li><div><b>Ask your agent to run a test</b><span>Paste this to the agent you already use, with your own site address. It plays each persona and saves what they did.</span>
+          <pre>Run a SynthTest test on https://your-site.com with my personas, then show me the report.</pre></div></li>
+        <li><div><b>Open your site and click the SynthTest icon</b><span>The menu shows one thing: what is happening on this site and the next step. When results exist, it says how many findings there are.</span></div></li>
+        <li><div><b>Press Show the heatmap</b><span>The page lights up with clicks and pins. Hover a pin to read what the persona thought. Open the panel for the full list, ranked by how serious each problem is.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What the layers mean</h2>
+      <div class="layers">
+        <div class="layer"><i style="background:#ff6a3d"></i><div><b>Clicks</b><span>Where personas clicked. Warmer means more.</span></div></div>
+        <div class="layer"><i style="background:#38bdf8"></i><div><b>Scroll reach</b><span>How far down each persona got.</span></div></div>
+        <div class="layer"><i style="background:#fbbf24"></i><div><b>Confusing</b><span>Something a persona did not understand.</span></div></div>
+        <div class="layer"><i style="background:#60a5fa"></i><div><b>Improve</b><span>A specific change that would help.</span></div></div>
+        <div class="layer"><i style="background:#fb5a7a"></i><div><b>Drop-off risk</b><span>Where a persona would give up, with how likely.</span></div></div>
+        <div class="layer"><i style="background:#34d399"></i><div><b>Worked well</b><span>What to keep.</span></div></div>
+        <div class="layer"><i style="background:#c084fc"></i><div><b>Predicted</b><span>A model's guess at what each persona clicks next.</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>When the test needs a sign-in</h2>
+      <div class="turn">
+        <p><b>Your agent will ask for you.</b> It can walk public pages by itself, but it should not create accounts or type passwords and sign-in codes. When it reaches that point, a yellow <b>Your turn</b> banner appears in the browser and in this menu.</p>
+        <p>Sign in with a test account, then press <b>Done, continue the test</b>. Nothing you do while the banner is up is recorded, and the test carries on from where it stopped.</p>
+      </div>
+      <ul style="margin-top:14px">
+        <li>Use a test address such as <b>you+dana@example.com</b>. Many mail providers deliver an address like this to your normal inbox, and most sites count it as a new account.</li>
+        <li>Use one account per persona if each should meet your onboarding fresh.</li>
+        <li>Give test accounts a trial or invite first, so the persona is not stopped by a paywall you did not mean to test.</li>
+        <li>Never enter live payment details in a test.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <dl>
+        <div><dt>Is it recording me?</dt><dd>No. It is off on every site until you turn it on there, and it only records while a test run is active. Typing is counted, never read.</dd></div>
+        <div><dt>The menu says not connected. Is that a problem?</dt><dd>Only for new runs. Your agent runs a small helper on this computer that stores sessions and builds the report. Results already saved still show without it.</dd></div>
+        <div><dt>Can I test a site myself?</dt><dd>Yes. Open More tools in the menu, pick a persona and press Start. Your clicks are saved as that persona until you press Stop.</dd></div>
+        <div><dt>Where is the full report?</dt><dd>Press Open the full report in the menu while your agent is connected, or ask your agent for it.</dd></div>
+        <div><dt>How do I hide the heatmap?</dt><dd>Press the cross on the bar at the bottom of the page, or Alt+Shift+H.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

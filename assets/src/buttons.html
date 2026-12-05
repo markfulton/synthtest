@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* README buttons, one image each so each keeps its own link. Open with #test, #case, #install or #buy.
+   Orange fill is the one primary action. The others are paper with an ink rim, so they hold on
+   GitHub's light and dark themes alike. */
+html,body{margin:0;padding:0;background:transparent}
+body{padding:4px}
+.b{box-sizing:border-box;width:max-content;height:52px;padding:0 22px;border-radius:12px;display:flex;align-items:center;gap:10px;font:700 16px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.b svg{width:18px;height:18px;flex:none}
+.primary{background:#D93A0B;color:#fff;border:2px solid #D93A0B}
+.outline{background:#FAFAF8;color:#0b0d12;border:2px solid #0b0d12}
+.big{height:60px;padding:0 30px;font-size:18px;border-radius:14px}
+</style></head><body>
+<div id="m"></div>
+<script>
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const B={
+  test:["primary","Get A Done For You Test"],
+  case:["outline","See The Case Study"],
+  install:["outline","Install Free"],
+  buy:["primary big","Order A Test From $99"],
+};
+const [c,t]=B[location.hash.slice(1)]||B.test;
+document.getElementById("m").innerHTML=`<div class="b ${c}">${t}${c.startsWith("primary")?arrow:""}</div>`;
+</script>
+</body></html>

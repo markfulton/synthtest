@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SynthTest</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo"></span>
+    <h1>SynthTest</h1>
+    <a id="help" href="help.html" target="_blank" title="How it works">How it works</a>
+  </header>
+
+  <!-- One card: what is going on right now, and the one thing to do next. -->
+  <main id="now" class="card">
+    <p id="site" class="site"></p>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <pre id="prompt" hidden></pre>
+    <div class="row">
+      <button id="primary" class="primary"></button>
+      <button id="secondary" hidden></button>
+    </div>
+    <p id="feedback" class="muted" role="status"></p>
+  </main>
+
+  <section id="people" class="card" hidden>
+    <h3>On this site</h3>
+    <ul id="personaList"></ul>
+    <button id="report" class="wide">Open the full report</button>
+  </section>
+
+  <details id="more">
+    <summary>More tools</summary>
+
+    <div class="tool">
+      <h3>Test it yourself</h3>
+      <p class="muted">Record your own visit as one of the personas. Agents start their own runs; this is for a person.</p>
+      <div class="row">
+        <select id="persona" aria-label="Persona"></select>
+        <button id="start">Start</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <h3>Add this page to the report</h3>
+      <p class="muted">Saves a full image of this page so the report can draw the heatmap on it.</p>
+      <button id="capture" class="wide">Capture this page</button>
+    </div>
+
+    <div class="tool">
+      <h3>Move results</h3>
+      <p class="muted">Take sessions to another computer, or bring some in.</p>
+      <div class="row">
+        <button id="export">Export</button>
+        <button id="import">Import</button>
+        <button id="clear" class="danger">Clear all</button>
+      </div>
+      <input type="file" id="file" accept="application/json,.json,.jsonl" hidden>
+    </div>
+
+    <div class="tool">
+      <h3>Connection to your agent</h3>
+      <p id="bridgeNote" class="muted"></p>
+      <div class="row">
+        <input id="bridgeUrl" type="text" spellcheck="false" aria-label="Bridge address">
+        <button id="sync">Sync</button>
+      </div>
+      <label class="check"><input type="checkbox" id="siteOn"> <span>On for this site</span></label>
+    </div>
+  </details>
+
+  <footer>
+    <span id="bridgeDot" class="dot"></span>
+    <span id="bridgeLine"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

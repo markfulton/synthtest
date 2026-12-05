@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Popup harness</title>
+  <link rel="stylesheet" href="../extension/popup.css">
+  <style>body { margin: 16px auto; border: 1px solid #333; border-radius: 12px; }</style>
+</head>
+<body>
+<!--
+  Shows the extension menu in an ordinary page with a stand-in for the extension API, so each
+  state can be looked at without loading the extension. Serve the repo folder and open:
+    test/popup-harness.html?state=results | off | empty | recording | handoff | nosite | offline
+-->
+<script>
+  const state = new URLSearchParams(location.search).get('state') || 'results';
+  const personas = [
+    { id: 'sam', name: 'Sam Ortiz', color: '#f97316' },
+    { id: 'riya', name: 'Riya Shah', color: '#22d3ee' },
+  ];
+  const base = {
+    cfg: { bridge: 'http://127.0.0.1:4317', sites: [], allSites: false },
+    run: null, handoff: null, prefs: {}, personas, events: 0, pending: 0, byPersona: {},
+    bridge: state !== 'offline', project: 'example', enabled: true,
+    here: { clicks: 0, findings: 0, personas: [] },
+  };
+  const states = {
+    results: { here: { clicks: 42, findings: 17, personas: [
+      { id: 'sam', name: 'Sam Ortiz', color: '#f97316', findings: 9, outcome: 'abandoned' },
+      { id: 'riya', name: 'Riya Shah', color: '#22d3ee', findings: 8, outcome: 'completed' } ] } },
+    offline: { here: { clicks: 42, findings: 17, personas: [{ id: 'sam', name: 'Sam Ortiz', color: '#f97316', findings: 17, outcome: 'completed' }] } },
+    off: { enabled: false },
+    empty: {},
+    recording: { run: { id: 'sam-1', persona: 'sam', step: 'pricing' } },
+    handoff: { handoff: { reason: 'Sign in with a new test email for this persona.', hint: 'Stop once you are signed in.' } },
+    nosite: {},
+  };
+  const reply = Object.assign({}, base, states[state] || {});
+  window.chrome = {
+    runtime: { sendMessage: async (m) => (m.op === 'state' ? reply : { ok: true }) },
+    tabs: {
+      query: async () => (state === 'nosite' ? [{ id: 1, url: 'chrome://newtab/' }] : [{ id: 1, url: 'https://example.com/pricing' }]),
+      sendMessage: async () => ({}),
+      create: () => {},
+    },
+  };
+  fetch('../extension/popup.html').then((r) => r.text()).then((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script').forEach((s) => s.remove());
+    document.body.append(...doc.body.childNodes);
+    const s = document.createElement('script');
+    s.src = '../extension/popup.js';
+    document.body.appendChild(s);
+  });
+</script>
+</body>
+</html>

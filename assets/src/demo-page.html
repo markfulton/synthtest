@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Example App</title>
+<!-- A neutral page for the README hero image. It loads the real recorder and overlay
+     from the extension folder and fills them with the fixture in demo-fixture.js.
+     Render it with: node assets/src/render.mjs demo assets/hero.png 1280 800 2 "" 1800 -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#FAFAF8;color:#0B0B0C;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{width:856px;margin-left:48px}
+header{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid #E6E4DE}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.logo i{width:22px;height:22px;border-radius:6px;background:#0B0B0C;display:block}
+nav{display:flex;gap:26px;font-size:14.5px;font-weight:600;color:#5E5C55;align-items:center}
+nav a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;font-weight:700;font-size:15.5px;text-decoration:none;border:2px solid #0B0B0C;color:#0B0B0C;background:transparent}
+.btn.ink{background:#0B0B0C;color:#fff}
+.btn.sm{height:38px;padding:0 16px;font-size:14px;border-radius:10px}
+.hero{padding:54px 0 40px}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#5E5C55}
+h1{font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:12px 0 16px;max-width:760px;width:fit-content}
+.lead{font-size:18px;color:#5E5C55;max-width:600px}
+.row{display:flex;gap:14px;margin-top:26px;align-items:center}
+.fine{font-size:13.5px;color:#8A8780;margin-top:14px;width:fit-content}
+h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:8px 0 18px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:1px solid #E6E4DE;border-radius:16px;padding:20px}
+.plan h3{font-size:16px;font-weight:700}
+.price{font-size:32px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.price small{font-size:14px;font-weight:600;color:#8A8780;letter-spacing:0}
+.plan p{font-size:13.5px;color:#5E5C55;margin-bottom:14px}
+.plan .btn{width:100%}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i></i>Example App</div>
+    <nav><a href="#features" id="nav-features">Features</a><a href="#pricing" id="nav-pricing">Pricing</a><a href="#docs" id="nav-docs">Docs</a><a href="#login" id="nav-login">Log In</a><a class="btn ink sm" href="#start" id="nav-start">Start Free</a></nav>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Reports For Small Teams</div>
+    <h1 id="headline">Your Weekly Client Report, Written Before Monday</h1>
+    <p class="lead" id="lead">Connect your project board once. Every Friday the report drafts itself, and you review it in five minutes.</p>
+    <div class="row"><a class="btn ink" href="#start" id="cta-start">Start Free</a><a class="btn" href="#sample" id="cta-sample">See A Sample Report</a></div>
+    <p class="fine" id="fine">Usage is billed in credits. Credits reset weekly.</p>
+  </section>
+  <section id="pricing">
+    <div class="eyebrow">Pricing</div>
+    <h2>Pick A Plan</h2>
+    <div class="plans">
+      <div class="plan"><h3>Solo</h3><div class="price" id="price-solo">$12 <small>a month</small></div><p>1 workspace, 40 credits a week</p><a class="btn sm" href="#buy" id="buy-solo">Choose Solo</a></div>
+      <div class="plan"><h3>Team</h3><div class="price" id="price-team">$39 <small>a month</small></div><p>5 seats, 200 credits a week</p><a class="btn ink sm" href="#buy" id="buy-team">Choose Team</a></div>
+      <div class="plan"><h3>Agency</h3><div class="price" id="price-agency">$99 <small>a month</small></div><p>20 seats, 800 credits a week</p><a class="btn sm" href="#buy" id="buy-agency">Choose Agency</a></div>
+    </div>
+  </section>
+</div>
+<script src="/extension/recorder.js"></script>
+<script src="/extension/overlay.js"></script>
+<script src="/assets/src/demo-fixture.js"></script>
+</body></html>

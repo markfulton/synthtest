@@ -1,0 +1,28 @@
+{
+  "name": "synthtest",
+  "version": "0.1.0",
+  "description": "Synthetic user testing with AI agents: personas drive your site in a real browser, and the results land as a heatmap on the live page.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "synthtest": "bin/synthtest.mjs",
+    "persona-heatmap": "bin/synthtest.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node bin/synthtest.mjs serve",
+    "report": "node bin/synthtest.mjs report",
+    "test": "node --test test/core.test.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "extension",
+    "personas",
+    "skills",
+    "docs",
+    "AGENTS.md"
+  ]
+}
