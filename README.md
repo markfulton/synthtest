@@ -53,33 +53,33 @@ The engine records and draws. The quality of a test comes from the personas and 
 
 | | **Done For You** | **Open Source** |
 |---|---|---|
-| Price | **From $99.** One payment per test, no subscription | Free |
+| Price | **From $19.** One payment per test, no subscription | Free |
 | Personas | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **Researched and tuned to the customers you want**, each with a primary and a secondary goal | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> You write the persona file yourself. Two generic examples are included |
 | Running the test | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **We run and supervise every persona** | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> The agent runs them on the AI plan you pay for, and you supervise |
 | Heat maps and ranked findings | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> Yes | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> Yes |
-| Report | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **PDF and a private web report**, built for you | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> One HTML page from the agent, no PDF |
-| Fix Prompts | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **The top 10 findings as prompts** to paste into an AI builder such as Lovable or Cursor | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
-| AI Search Visibility Pack | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> 75 assets with 15 personas, 150 with 20 | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
+| Report | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **A PDF report built for you**, plus a private web report from Standard up | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> One HTML page from the agent, no PDF |
+| Fix Prompts | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **The top 10 findings as prompts** to paste into an AI builder such as Lovable or Cursor, from Standard up | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
+| AI Search Visibility Pack | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> 75 assets with the Full Panel | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
 | Time | Delivered 24 to 48 hours after the access details are in | Setup and every run are on you |
 | If it is not useful | Full refund within 7 days of delivery | Not applicable |
 
 ## Done For You Packages
 
 <p align="center">
-  <a href="https://synthtest.io/?utm_source=github&utm_medium=readme&utm_campaign=synthtest-oss&utm_content=packages-image#plans"><img src="assets/packages.png" width="900" alt="SynthTest packages: Starter, 5 personas, $99. Standard, 10 personas, $150. Extended, 15 personas, $199, with a 75 asset AI Search Visibility Pack. Full Panel, 20 personas, $225, with a 150 asset AI Search Visibility Pack"></a>
+  <a href="https://synthtest.io/?utm_source=github&utm_medium=readme&utm_campaign=synthtest-oss&utm_content=packages-image#plans"><img src="assets/packages.png" width="900" alt="SynthTest packages: Quick Test, 3 personas on one page, $19. Standard, 5 personas on the full journey, $49. Full Panel, 15 personas on desktop and phone with a 75 asset AI Search Visibility Pack, $99. Retest, the same personas after your fixes, $19"></a>
 </p>
 
-| Package | Personas | Price | Adds |
+| Package | Personas | Price | What you get |
 |---|---|---|---|
-| Starter | 5 | $99 | PDF report with heat maps, ranked findings with fixes, Fix Prompts, private web report, full download zip |
-| Standard | 10 | $150 | Twice the customer segments, more objections and edge cases |
-| Extended | 15 | $199 | Desktop and phone personas, AI Search Visibility Pack with 75 assets |
-| Full Panel | 20 | $225 | The widest spread of buyers, AI Search Visibility Pack with 150 assets |
+| Quick Test | 3 | $19 | One page such as your landing or pricing page, PDF report with a heat map, top 10 findings with fixes |
+| Standard | 5 | $49 | The full journey from landing to signup to first task, PDF and private web report, ranked findings with fixes, Fix Prompts |
+| Full Panel | 15 | $99 | Everything in Standard, desktop and phone personas, AI Search Visibility Pack with 75 assets |
+| Retest | Same as your test | $19 | The same personas run again after you ship fixes, with a before and after comparison |
 
 You send the site address, a few lines on who buys from you, and the one thing a visitor should do. For a product behind a sign-in, you provide one test account per persona.
 
 <p align="center">
-  <a href="https://synthtest.io/?utm_source=github&utm_medium=readme&utm_campaign=synthtest-oss&utm_content=btn-buy#plans"><img src="assets/btn-buy.png" height="60" alt="Order A Test From $99"></a>
+  <a href="https://synthtest.io/?utm_source=github&utm_medium=readme&utm_campaign=synthtest-oss&utm_content=btn-buy#plans"><img src="assets/btn-buy.png" height="60" alt="Order A Test From $19"></a>
 </p>
 
 ## Install Free

@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* The four done for you packages, as listed on synthtest.io. 900 by 400. */
+/* The done for you tests and the Retest, as listed on synthtest.io. 900 by 400. */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:transparent}
 body{width:900px;height:400px;font-family:Inter,system-ui,sans-serif;color:#0B0B0C;-webkit-font-smoothing:antialiased}
@@ -26,10 +26,10 @@ li svg{width:14px;height:14px;flex:none;margin-top:1px;color:#1F9254}
 <script>
 const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 const T=[
- ["Starter","$99","5 personas","about $20 each",["PDF report with heat maps","Ranked findings with fixes","Fix Prompts for your top 10 findings","Private web report","Full download zip"]],
- ["Standard","$150","10 personas","$15 each",["Everything in Starter","Twice the customer segments","More objections and edge cases"]],
- ["Extended","$199","15 personas","about $13 each",["Everything in Standard","Desktop and phone personas","Patterns that repeat across segments","AI Search Visibility Pack, 75 assets"]],
- ["Full Panel","$225","20 personas","about $11 each",["Everything in Extended","The widest spread of buyers","Suited to a launch or a redesign","AI Search Visibility Pack, 150 assets"],"Lowest Cost Per Persona"],
+ ["Quick Test","$19","3 personas","One page",["Your landing or pricing page","PDF report with a heat map","Top 10 findings with fixes"]],
+ ["Standard","$49","5 personas","The full journey",["Landing, signup and first task","PDF report with heat maps","Ranked findings with fixes","Private web report","Fix Prompts for your top 10 findings"],"Full Journey"],
+ ["Full Panel","$99","15 personas","Desktop and phone",["Everything in Standard","Desktop and phone personas","Patterns that repeat across segments","AI Search Visibility Pack, 75 assets"]],
+ ["Retest","$19","Same personas","After you ship fixes",["The same personas run again","Before and after comparison","Which findings are fixed and which are open"]],
 ];
 document.getElementById("g").innerHTML=T.map(([n,p,c,e,l,tag])=>`<div class="t${tag?" best":""}">${tag?`<div class="tag">${tag}</div>`:""}<div class="n">${n}</div><div class="p">${p}</div><div class="c">${c}</div><div class="e">${e}</div><ul>${l.map(x=>`<li>${ck}<span>${x}</span></li>`).join("")}</ul></div>`).join("");
 </script>

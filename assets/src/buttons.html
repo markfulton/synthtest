@@ -19,7 +19,7 @@ const B={
   test:["primary","Get A Done For You Test"],
   case:["outline","See The Case Study"],
   install:["outline","Install Free"],
-  buy:["primary big","Order A Test From $99"],
+  buy:["primary big","Order A Test From $19"],
 };
 const [c,t]=B[location.hash.slice(1)]||B.test;
 document.getElementById("m").innerHTML=`<div class="b ${c}">${t}${c.startsWith("primary")?arrow:""}</div>`;
