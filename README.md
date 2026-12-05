@@ -59,7 +59,6 @@ The engine records and draws. The quality of a test comes from the personas and 
 | Heat maps and ranked findings | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> Yes | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> Yes |
 | Report | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **PDF and a private web report**, built for you | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> One HTML page from the agent, no PDF |
 | Fix Prompts | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **The top 10 findings as prompts** to paste into an AI builder such as Lovable or Cursor | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
-| Review | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> **The report is checked before it reaches you** | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> You check the agent's findings yourself |
 | AI Search Visibility Pack | <img src="assets/yes.svg" width="16" height="16" alt="Yes" align="top"> 75 assets with 15 personas, 150 with 20 | <img src="assets/no.svg" width="16" height="16" alt="No" align="top"> Not included |
 | Time | Delivered 24 to 48 hours after the access details are in | Setup and every run are on you |
 | If it is not useful | Full refund within 7 days of delivery | Not applicable |
